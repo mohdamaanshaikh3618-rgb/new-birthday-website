@@ -1,0 +1,3555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17131f">
+<title>A Chapter Just for You</title>
+
+<style>
+
+/* =========================
+   1. BASIC SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #17131f;
+    color: #fff9ff;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+button {
+    font: inherit;
+}
+
+/* =========================
+   2. OPENING SCREEN
+========================= */
+
+.opening {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 30px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            #624879 0%,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 50% 0%,
+            #453052 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            #100d18,
+            #261c33,
+            #17131f
+        );
+}
+
+/* =========================
+   3. BACKGROUND LIGHTS
+========================= */
+
+.glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .25;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow-one {
+    background: #b58be9;
+    top: -120px;
+    left: -100px;
+    animation: glowMove 12s ease-in-out infinite alternate;
+}
+
+.glow-two {
+    background: #7552a0;
+    right: -120px;
+    bottom: -100px;
+    animation: glowMove 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes glowMove {
+    to {
+        transform: translate(100px, 80px) scale(1.3);
+    }
+}
+
+/* =========================
+   4. STARS
+========================= */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.star {
+    cursor: pointer;
+    pointer-events: auto;
+    position: absolute;
+    touch-action: manipulation;
+    z-index: 5;
+    display: inline-block;
+    padding: 14px;
+    margin: -14px;
+    color: #f1e7ff;
+    animation: twinkle 2.5s ease-in-out infinite alternate;
+}
+
+.star:nth-child(1) {
+    top: 12%;
+    left: 15%;
+    font-size: 23px;
+}
+
+.star:nth-child(2) {
+    top: 22%;
+    right: 18%;
+    font-size: 16px;
+    animation-delay: .7s;
+}
+
+.star:nth-child(3) {
+    top: 65%;
+    left: 10%;
+    font-size: 20px;
+    animation-delay: 1s;
+}
+
+.star:nth-child(4) {
+    top: 78%;
+    right: 13%;
+    font-size: 25px;
+    animation-delay: .4s;
+}
+
+.star:nth-child(5) {
+    top: 42%;
+    left: 7%;
+    font-size: 12px;
+    animation-delay: 1.5s;
+}
+
+.star:nth-child(6) {
+    top: 35%;
+    right: 8%;
+    font-size: 13px;
+    animation-delay: .9s;
+}
+
+.star:nth-child(7) {
+    top: 8%;
+    left: 48%;
+    font-size: 13px;
+    animation-delay: .2s;
+}
+
+.star:nth-child(8) {
+    bottom: 12%;
+    left: 42%;
+    font-size: 18px;
+    animation-delay: 1.2s;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .2;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+@keyframes starSparkle {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 0 transparent;
+    }
+
+    50% {
+        transform: scale(1.8);
+        text-shadow:
+            0 0 8px #ffffff,
+            0 0 18px #e6caff,
+            0 0 30px #b99aef;
+    }
+
+    100% {
+        transform: scale(1);
+        text-shadow:
+            0 0 5px #e6caff,
+            0 0 12px #b99aef;
+    }
+}
+
+.star.sparkle {
+    animation: starSparkle 0.6s ease;
+}
+
+/* =========================
+   5. SHOOTING STAR
+========================= */
+
+.shooting-star {
+    position: absolute;
+    pointer-events: none;
+    top: 18%;
+    left: -120px;
+    width: 100px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #fff,
+        transparent
+    );
+
+    transform: rotate(-30deg);
+    animation: shooting 8s linear infinite;
+    animation-delay: 2s;
+    opacity: 0;
+}
+
+@keyframes shooting {
+    0% {
+        transform: translate(0, 0) rotate(-30deg);
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    20% {
+        transform: translate(120vw, 65vh) rotate(-30deg);
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* =========================
+   6. MOON
+========================= */
+
+.moon {
+    position: absolute;
+    pointer-events: none;
+    top: 8%;
+    right: 13%;
+
+    font-size: 75px;
+    color: #f1e5ff;
+
+    text-shadow:
+        0 0 15px #d8bdff,
+        0 0 35px #b58be9,
+        0 0 70px #a16bdb;
+
+    animation: moonFloat 5s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* =========================
+   7. FLOATING PARTICLES
+========================= */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+    color: #d8baff;
+    opacity: 0;
+    animation: rise 11s linear infinite;
+}
+
+.particle:nth-child(1) {
+    left: 12%;
+}
+
+.particle:nth-child(2) {
+    left: 28%;
+    animation-delay: 3s;
+}
+
+.particle:nth-child(3) {
+    left: 48%;
+    animation-delay: 5s;
+}
+
+.particle:nth-child(4) {
+    left: 68%;
+    animation-delay: 1s;
+}
+
+.particle:nth-child(5) {
+    left: 85%;
+    animation-delay: 6s;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .7;
+    }
+
+    85% {
+        opacity: .5;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(240deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   8. ILLUSTRATED BLACK CAT
+========================= */
+
+.cat {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 20px;
+
+    filter: drop-shadow(0 0 20px #b99aef);
+
+    animation: catFloat 4s ease-in-out infinite;
+}
+
+.cat svg {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes catFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* =========================
+   9. MAIN CONTENT
+========================= */
+
+.content {
+    position: relative;
+    z-index: 3;
+    max-width: 620px;
+    width: 100%;
+    animation: appear 1.5s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-title {
+    color: #d6bfff;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: normal;
+    line-height: 1.15;
+    color: #fff9ff;
+    margin-bottom: 22px;
+
+    text-shadow: 0 0 35px #c6a4ff55;
+}
+
+.description {
+    color: #d4c8df;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 2;
+
+    max-width: 430px;
+    margin: 0 auto 35px;
+}
+
+/* =========================
+   10. BUTTON DESIGN
+========================= */
+
+.main-button {
+    display: inline-block;
+
+    border: 1px solid #d8c0ff88;
+
+    background: linear-gradient(
+        135deg,
+        #b99aef33,
+        #ffffff12
+    );
+
+    color: #fff;
+
+    padding: 17px 35px;
+    border-radius: 50px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 25px #b99aef22;
+
+    transition: .4s;
+    animation: buttonGlow 3s infinite alternate;
+}
+
+@keyframes buttonGlow {
+    from {
+        box-shadow: 0 0 15px #b99aef22;
+    }
+
+    to {
+        box-shadow: 0 0 35px #b99aef77;
+    }
+}
+
+.main-button:hover {
+    transform: translateY(-5px) scale(1.04);
+    background: #b99aef;
+    color: #17131f;
+}
+
+.main-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 5px;
+}
+
+.hint {
+    margin-top: 22px;
+    color: #bbaacb;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   11. ENVELOPE SCREEN
+========================= */
+
+.welcome {
+    display: none;
+}
+
+.welcome.show {
+    display: block;
+    animation: appear 1.2s ease both;
+}
+
+.first-screen.hide {
+    display: none;
+}
+
+/* =========================
+   12. MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+    .moon {
+        top: 5%;
+        right: 8%;
+        font-size: 55px;
+    }
+
+    .cat {
+        width: 85px;
+        height: 85px;
+    }
+
+    .small-title {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .opening {
+        padding: 25px 18px;
+    }
+
+    .main-button {
+        padding: 15px 27px;
+    }
+}
+
+/* =========================
+   13. ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =================================
+   MAIN WEBSITE
+================================= */
+
+.main-website {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+    background:
+        radial-gradient(ellipse at top, #302044 0%, #17101f 55%, #09070d 100%);
+    color: #f5eafa;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.main-website.visible {
+    display: block;
+    opacity: 1;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid rgba(220, 190, 255, 0.2);
+}
+
+.logo {
+    color: #ead8ff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #c99cff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #cbb8dc;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+/* CHAPTER SECTION */
+
+.chapter-section {
+    max-width: 850px;
+    margin: 75px auto;
+    text-align: center;
+    padding: 15px;
+}
+
+.chapter-label {
+    color: #c9a5ed;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.chapter-section.active {
+    opacity: 1;
+    animation: chapterFadeIn 0.8s ease both;
+}
+
+@keyframes chapterFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CHAPTER CARD */
+
+.chapter-card {
+    position: relative;
+    padding: 55px 65px;
+    border: 1px solid rgba(220, 190, 255, 0.25);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(65, 43, 82, 0.65),
+        rgba(25, 17, 35, 0.85)
+    );
+    box-shadow: 0 15px 55px rgba(0, 0, 0, 0.3);
+}
+
+.chapter-decoration {
+    color: #c99cff;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.chapter-small {
+    color: #cbb8dc;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.chapter-card h2 {
+    color: #f3e7ff;
+    font-size: 34px;
+    font-weight: 500;
+    margin: 18px 0;
+    font-family: Georgia, serif;
+}
+
+.chapter-subtitle {
+    color: #c7a9df;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.story-divider {
+    color: #c99cff;
+    margin: 30px 0;
+    font-size: 13px;
+}
+
+/* STORY TEXT */
+
+.story-text {
+    text-align: left;
+    color: #e1d4eb;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.story-text p {
+    margin-bottom: 20px;
+}
+
+/* MEMORY NOTE */
+
+.memory-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    margin-top: 35px;
+    padding: 18px;
+    border-left: 2px solid #c99cff;
+    background: rgba(201, 156, 255, 0.08);
+    border-radius: 5px;
+}
+
+.memory-note span {
+    font-size: 23px;
+}
+
+.memory-note p {
+    color: #e6d4f5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CHAPTER FOOTER */
+
+.chapter-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 45px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(220, 190, 255, 0.2);
+    color: #aa91bd;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* NEXT CHAPTER BUTTON */
+
+.next-chapter {
+    margin-top: 30px;
+    padding: 14px 28px;
+    border: 1px solid #c99cff;
+    border-radius: 30px;
+    background: transparent;
+    color: #ead8ff;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.next-chapter:hover {
+    background: #c99cff;
+    color: #17101f;
+    transform: translateY(-3px);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .main-website {
+        padding: 12px;
+    }
+
+    .navigation {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .chapter-section {
+        margin: 40px auto;
+        padding: 5px;
+    }
+
+    .chapter-card {
+        padding: 35px 22px;
+    }
+
+    .chapter-card h2 {
+        font-size: 27px;
+    }
+
+    .story-text {
+        font-size: 14px;
+    }
+
+    .chapter-footer {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+/* =========================================
+   CHAPTER 02: THE COMEDY EPISODE
+========================================= */
+
+.comedy-intro {
+    max-width: 620px;
+    margin: 30px auto;
+    color: #e4d5f0;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.funny-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 35px 0;
+}
+
+.funny-card {
+    padding: 25px 20px;
+    text-align: left;
+    background: rgba(201, 156, 255, 0.08);
+    border: 1px solid rgba(220, 190, 255, 0.2);
+    border-radius: 14px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.funny-card:hover {
+    transform: translateY(-5px);
+    background: rgba(201, 156, 255, 0.14);
+}
+
+.funny-icon {
+    display: block;
+    margin-bottom: 12px;
+    color: #d7b7ff;
+    font-size: 27px;
+}
+
+.funny-card h3 {
+    margin-bottom: 10px;
+    color: #f0e3ff;
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.funny-card p {
+    color: #d7c8e3;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.comedy-score {
+    margin-top: 30px;
+    padding: 22px;
+    text-align: left;
+    background: rgba(12, 8, 19, 0.35);
+    border: 1px solid rgba(201, 156, 255, 0.22);
+    border-radius: 14px;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 2px;
+    color: #e3d4ef;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(220, 190, 255, 0.12);
+}
+
+.score-row:last-child {
+    border-bottom: none;
+}
+
+.score-row span:last-child {
+    color: #d5b4ff;
+    text-align: right;
+}
+
+/* =========================================
+   CHAPTER 03: HER LITTLE UNIVERSE
+========================================= */
+
+.universe-moon {
+    margin: 15px auto 25px;
+    color: #e3caff;
+    font-size: 48px;
+    text-shadow: 0 0 25px rgba(201, 156, 255, 0.65);
+    animation: universeMoonFloat 4s ease-in-out infinite;
+}
+
+@keyframes universeMoonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+.universe-intro {
+    max-width: 600px;
+    margin: 25px auto 30px;
+    color: #e2d4ed;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.universe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 35px 0;
+}
+
+.universe-card {
+    padding: 25px 20px;
+    text-align: center;
+    background: linear-gradient(
+        145deg,
+        rgba(201, 156, 255, 0.13),
+        rgba(35, 22, 48, 0.45)
+    );
+    border: 1px solid rgba(220, 190, 255, 0.22);
+    border-radius: 15px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.universe-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(220, 190, 255, 0.55);
+}
+
+.universe-symbol {
+    margin-bottom: 15px;
+    color: #d8baff;
+    font-size: 32px;
+}
+
+.universe-card h3 {
+    margin-bottom: 12px;
+    color: #f0e3ff;
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.universe-card p {
+    color: #d7c8e3;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.cat-illustration {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 12px;
+    filter: drop-shadow(0 0 12px rgba(185, 154, 239, 0.35));
+}
+
+.cat-illustration svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.universe-message {
+    margin-top: 30px;
+    padding: 22px;
+    text-align: left;
+    background: rgba(201, 156, 255, 0.08);
+    border-left: 2px solid #c99cff;
+    border-radius: 6px;
+}
+
+.universe-message p {
+    margin-bottom: 13px;
+    color: #e1d3ed;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.universe-message p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   CHAPTER 04: LETTERS NEVER SENT
+========================================= */
+
+.letter-decoration {
+    margin: 5px auto 18px;
+    color: #d7b7ff;
+    font-size: 38px;
+    text-shadow: 0 0 18px rgba(201, 156, 255, 0.4);
+}
+
+.letter-paper {
+    max-width: 650px;
+    margin: 30px auto 10px;
+    padding: 35px 38px;
+    text-align: left;
+    background: linear-gradient(
+        145deg,
+        rgba(232, 215, 247, 0.10),
+        rgba(201, 156, 255, 0.045)
+    );
+    border: 1px solid rgba(225, 202, 247, 0.25);
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.letter-paper p {
+    margin-bottom: 20px;
+    color: #e5d9ed;
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.letter-paper .letter-greeting {
+    margin-bottom: 25px;
+    color: #e2caff;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.letter-closing {
+    margin-top: 28px;
+    color: #e2caff;
+    font-size: 15px;
+    line-height: 2;
+    font-style: italic;
+}
+
+.letter-signature {
+    margin-top: 12px;
+    color: #d6b7f3;
+    font-size: 19px;
+    font-style: italic;
+}
+
+.letter-bottom-note {
+    margin-top: 25px;
+    color: #bda8d0;
+    font-size: 12px;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+/* =========================================
+   CHAPTER 05: THE STRENGTH YOU DON'T SEE
+========================================= */
+
+.strength-symbol {
+    margin: 10px auto 20px;
+    color: #d8baff;
+    font-size: 38px;
+    text-shadow: 0 0 20px rgba(201, 156, 255, 0.4);
+}
+
+.strength-intro {
+    max-width: 620px;
+    margin: 25px auto 30px;
+    color: #e4d6ef;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.strength-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 35px 0;
+}
+
+.strength-card {
+    position: relative;
+    padding: 25px 22px;
+    text-align: left;
+    background: rgba(201, 156, 255, 0.075);
+    border: 1px solid rgba(220, 190, 255, 0.2);
+    border-radius: 14px;
+    transition: transform 0.3s ease;
+}
+
+.strength-card:hover {
+    transform: translateY(-4px);
+}
+
+.strength-number {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #c99cff;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.strength-card h3 {
+    margin-bottom: 12px;
+    color: #f0e3ff;
+    font-size: 17px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.strength-card p {
+    color: #d7c8e3;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.strength-quote {
+    margin: 35px auto;
+    padding: 25px 30px;
+    background: rgba(201, 156, 255, 0.09);
+    border-left: 2px solid #c99cff;
+    border-radius: 7px;
+    text-align: left;
+}
+
+.strength-quote span {
+    color: #d8baff;
+    font-size: 30px;
+}
+
+.strength-quote p {
+    color: #eadcf5;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.9;
+}
+
+.strength-message {
+    margin-top: 30px;
+    padding: 25px;
+    text-align: left;
+    background: rgba(12, 8, 19, 0.3);
+    border: 1px solid rgba(220, 190, 255, 0.18);
+    border-radius: 12px;
+}
+
+.strength-message h3 {
+    margin-bottom: 15px;
+    color: #e2caff;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.strength-message p {
+    margin-bottom: 15px;
+    color: #ded0e9;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.strength-message p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   CHAPTER 06: TO BE CONTINUED
+========================================= */
+
+.birthday-stars {
+    margin: 5px auto 20px;
+    color: #e2caff;
+    font-size: 24px;
+    letter-spacing: 8px;
+    text-shadow: 0 0 18px rgba(201, 156, 255, 0.55);
+}
+
+.birthday-moon {
+    margin: 15px auto 20px;
+    color: #eadbff;
+    font-size: 48px;
+    text-shadow: 0 0 25px rgba(201, 156, 255, 0.65);
+}
+
+.birthday-heading {
+    color: #f2e6ff;
+    font-size: 35px;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+.birthday-intro {
+    max-width: 600px;
+    margin: 25px auto;
+    color: #e0d1eb;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.birthday-wishes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 35px 0;
+}
+
+.wish-card {
+    padding: 22px 18px;
+    background: rgba(201, 156, 255, 0.09);
+    border: 1px solid rgba(220, 190, 255, 0.22);
+    border-radius: 13px;
+    color: #eadcf5;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.wish-card:hover {
+    transform: translateY(-4px);
+}
+
+.birthday-letter {
+    margin: 30px auto;
+    padding: 28px;
+    text-align: left;
+    background: rgba(201, 156, 255, 0.075);
+    border-left: 2px solid #c99cff;
+    border-radius: 7px;
+}
+
+.birthday-letter p {
+    margin-bottom: 15px;
+    color: #e4d6ef;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.birthday-letter p:last-child {
+    margin-bottom: 0;
+}
+
+.birthday-final-wish {
+    margin: 30px auto;
+    color: #e5d2ff;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.9;
+}
+
+.birthday-finale {
+    margin-top: 40px;
+    padding: 30px 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(201, 156, 255, 0.13),
+        rgba(25, 17, 35, 0.3)
+    );
+    border: 1px solid rgba(220, 190, 255, 0.25);
+    border-radius: 14px;
+}
+
+.finale-line {
+    color: #d5b7f2;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.finale-small {
+    margin-top: 15px;
+    color: #bda8d0;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.finale-stars {
+    margin: 18px auto;
+    color: #d8baff;
+    font-size: 22px;
+    letter-spacing: 8px;
+}
+
+.finale-title {
+    margin: 18px 0;
+    color: #f2e6ff;
+    font-size: 25px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.finale-footer {
+    margin-top: 20px;
+    color: #bda8d0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN FOR ALL CHAPTERS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .funny-cards,
+    .universe-grid,
+    .strength-content,
+    .birthday-wishes {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .funny-card,
+    .universe-card,
+    .strength-card {
+        padding: 22px 18px;
+    }
+
+    .comedy-intro,
+    .universe-intro,
+    .strength-intro,
+    .birthday-intro {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .letter-paper {
+        padding: 25px 20px;
+    }
+
+    .letter-paper p {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .strength-quote {
+        padding: 20px;
+    }
+
+    .strength-quote p {
+        font-size: 14px;
+    }
+
+    .strength-message,
+    .birthday-letter {
+        padding: 20px;
+    }
+
+    .score-row {
+        font-size: 12px;
+    }
+
+    .birthday-heading {
+        font-size: 28px;
+    }
+
+    .birthday-final-wish {
+        font-size: 16px;
+    }
+
+    .finale-title {
+        font-size: 21px;
+    }
+}
+
+
+/* =========================================
+   TWO YEARS OF FRIENDSHIP TIMELINE
+========================================= */
+
+.timeline-section {
+    max-width: 850px;
+    margin: 75px auto;
+    padding: 15px;
+    text-align: center;
+}
+
+.timeline-heading {
+    color: #f3e7ff;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.timeline-intro {
+    max-width: 550px;
+    margin: 20px auto 40px;
+    color: #d7c8e3;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.timeline-list {
+    max-width: 650px;
+    margin: 0 auto;
+    padding-left: 28px;
+    border-left: 2px solid rgba(201, 156, 255, 0.5);
+    text-align: left;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+    padding: 22px;
+    background: rgba(201, 156, 255, 0.08);
+    border: 1px solid rgba(220, 190, 255, 0.2);
+    border-radius: 12px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -37px;
+    top: 27px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #d8baff;
+    box-shadow: 0 0 15px #b99aef;
+}
+
+.timeline-stage {
+    color: #c99cff;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.timeline-item h3 {
+    color: #f0e3ff;
+    font-size: 19px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    color: #d7c8e3;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+    .timeline-section {
+        margin: 45px auto;
+        padding: 5px;
+    }
+
+    .timeline-heading {
+        font-size: 27px;
+    }
+
+    .timeline-item {
+        padding: 18px;
+    }
+}
+
+/* BLACK CAT SURPRISE MESSAGE */
+
+.cat-surprise {
+    display: none;
+    color: #d9b8ff;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.cat-surprise.show {
+    display: block;
+    animation: catMessagePop 0.5s ease;
+}
+
+@keyframes catMessagePop {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* BLACK CAT BOUNCE ANIMATION */
+
+.cat-illustration.bounce svg {
+    animation: catBounce 0.5s ease;
+    transform-origin: center;
+}
+
+@keyframes catBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-12px);
+    }
+
+    70% {
+        transform: translateY(3px);
+    }
+}
+
+/* =================================
+   SECRET FRIENDSHIP ENVELOPE
+================================= */
+
+.secret-envelope-section {
+    max-width: 600px;
+    margin: 55px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+.secret-envelope-section h3 {
+    color: #f0e3ff;
+    font-size: 22px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.secret-envelope {
+    display: inline-block;
+    padding: 25px 40px;
+    margin: 15px auto;
+    background: rgba(185, 154, 239, 0.12);
+    border: 1px solid rgba(201, 156, 255, 0.4);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.secret-envelope:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(185, 154, 239, 0.3);
+}
+
+.secret-envelope span {
+    display: block;
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.secret-envelope p {
+    color: #d7c8e3;
+    font-size: 13px;
+}
+
+
+/* SECRET ENVELOPE OPENING ANIMATION */
+
+.secret-envelope.opened {
+    animation: envelopeOpen 0.6s ease;
+    box-shadow: 0 0 25px rgba(185, 154, 239, 0.4);
+}
+
+@keyframes envelopeOpen {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08) rotate(-3deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+.secret-message {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: rgba(185, 154, 239, 0.09);
+    border: 1px solid rgba(201, 156, 255, 0.3);
+    border-radius: 15px;
+    text-align: left;
+    line-height: 1.9;
+    color: #e6d9f5;
+}
+
+.secret-message.show {
+    display: block;
+    animation: catMessagePop 0.6s ease;
+}
+
+.secret-message p {
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+
+/* =================================
+   BIRTHDAY CAKE SURPRISE
+================================= */
+
+.birthday-surprise {
+    margin: 35px auto;
+    text-align: center;
+}
+
+.birthday-cake {
+    display: none;
+    max-width: 420px;
+    margin: 25px auto;
+    padding: 25px;
+    background: rgba(185, 154, 239, 0.12);
+    border: 1px solid rgba(201, 156, 255, 0.35);
+    border-radius: 18px;
+    color: #e6d9f5;
+}
+
+.birthday-cake.show {
+    display: block;
+    animation: birthdayCakeReveal 0.8s ease;
+}
+
+.birthday-cake.show .cake-emoji {
+    animation: cakeBounce 1s ease 0.2s both;
+}
+
+.cake-emoji {
+    font-size: 85px;
+    margin-bottom: 12px;
+    animation: cakeBounce 1s ease;
+}
+
+.birthday-cake h3 {
+    color: #f0e3ff;
+    font-size: 23px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.birthday-cake p {
+    color: #d7c8e3;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@keyframes birthdayCakeReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cakeBounce {
+    0% {
+        transform: translateY(30px) scale(0.7);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translateY(-18px) scale(1.1);
+        opacity: 1;
+    }
+
+    70% {
+        transform: translateY(5px) scale(0.95);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* BIRTHDAY CONFETTI */
+
+.confetti-piece {
+    position: fixed;
+    top: -15px;
+    width: 9px;
+    height: 14px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* MAKE A WISH */
+
+.wish-section {
+    margin: 45px auto;
+    text-align: center;
+}
+
+.wish-section h3 {
+    color: #f0e3ff;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 18px 0;
+}
+
+.wish-star {
+    display: inline-block;
+    font-size: 65px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: wishGlow 2s infinite alternate;
+}
+
+.wish-star:hover {
+    transform: scale(1.15);
+}
+
+@keyframes wishGlow {
+    from {
+        filter: drop-shadow(0 0 5px #b99aef);
+    }
+    to {
+        filter: drop-shadow(0 0 25px #e6caff);
+    }
+}
+
+.wish-message {
+    color: #e6d9f5;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* MYSTERY GIFT BOX */
+
+.gift-section {
+    margin: 45px auto;
+    text-align: center;
+}
+
+.gift-section h3 {
+    color: #f0e3ff;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 18px 0;
+}
+
+.gift-box {
+    display: inline-block;
+    padding: 20px 35px;
+    font-size: 65px;
+    cursor: pointer;
+    background: rgba(185, 154, 239, 0.1);
+    border: 1px solid rgba(201, 156, 255, 0.35);
+    border-radius: 18px;
+    transition: 0.3s ease;
+}
+
+.gift-box:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 25px rgba(185, 154, 239, 0.35);
+}
+
+.gift-box p {
+    color: #d7c8e3;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.gift-message {
+    display: none;
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 20px;
+    color: #e6d9f5;
+    background: rgba(185, 154, 239, 0.1);
+    border: 1px solid rgba(201, 156, 255, 0.3);
+    border-radius: 14px;
+    line-height: 1.8;
+}
+
+.gift-message.show {
+    display: block;
+    animation: birthdayCakeReveal 0.7s ease;
+}
+
+/* FRIENDSHIP QUIZ */
+
+.friendship-quiz {
+    max-width: 550px;
+    margin: 45px auto;
+    padding: 25px;
+    text-align: center;
+    background: rgba(185, 154, 239, 0.08);
+    border: 1px solid rgba(201, 156, 255, 0.25);
+    border-radius: 18px;
+}
+
+.friendship-quiz h3 {
+    color: #f0e3ff;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 18px 0;
+}
+
+.quiz-question {
+    color: #e6d9f5;
+    margin: 20px 0;
+    font-size: 15px;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-options button {
+    padding: 13px;
+    color: #f0e3ff;
+    background: rgba(185, 154, 239, 0.13);
+    border: 1px solid rgba(201, 156, 255, 0.35);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.quiz-options button:hover {
+    background: rgba(185, 154, 239, 0.3);
+    transform: translateY(-2px);
+}
+
+.quiz-message {
+    margin-top: 18px;
+    color: #e6d9f5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* INTERACTIVE BIRTHDAY CARD */
+
+.birthday-card-section {
+    margin: 50px auto;
+    text-align: center;
+}
+
+.birthday-card-section > h3 {
+    color: #f0e3ff;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 18px 0;
+}
+
+.birthday-card {
+    max-width: 420px;
+    min-height: 220px;
+    margin: 25px auto;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: linear-gradient(
+        135deg,
+        rgba(185, 154, 239, 0.2),
+        rgba(201, 156, 255, 0.08)
+    );
+    border: 1px solid rgba(201, 156, 255, 0.4);
+    border-radius: 18px;
+    transition: 0.5s ease;
+}
+
+.birthday-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(185, 154, 239, 0.3);
+}
+
+.card-front {
+    color: #f0e3ff;
+    font-size: 65px;
+    transition: 0.5s ease;
+}
+
+.card-front p {
+    font-size: 13px;
+    color: #d7c8e3;
+    margin-top: 15px;
+}
+
+.card-inside {
+    display: none;
+    color: #e6d9f5;
+    line-height: 1.9;
+    animation: birthdayCakeReveal 0.7s ease;
+}
+
+.card-inside h3 {
+    color: #f0e3ff;
+    font-size: 24px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.card-inside p {
+    font-size: 14px;
+}
+
+.birthday-card.opened .card-front {
+    display: none;
+}
+
+.birthday-card.opened .card-inside {
+    display: block;
+}
+
+/* SPECIAL CLOSING MESSAGE */
+
+.closing-message {
+    max-width: 650px;
+    margin: 65px auto 40px;
+    padding: 35px 25px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgba(185, 154, 239, 0.12),
+        rgba(201, 156, 255, 0.04)
+    );
+    border: 1px solid rgba(201, 156, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(185, 154, 239, 0.08);
+}
+
+.closing-message h3 {
+    color: #f0e3ff;
+    font-size: 25px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.closing-message p:not(.chapter-label) {
+    color: #d7c8e3;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.closing-stars {
+    color: #d8baff;
+    font-size: 24px;
+    margin: 12px 0;
+    text-shadow: 0 0 15px #b99aef;
+}
+
+/* BACKGROUND MUSIC BUTTON */
+
+.music-toggle {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 9999;
+
+    padding: 11px 18px;
+    border: 1px solid rgba(201, 156, 255, 0.5);
+    border-radius: 30px;
+
+    background: rgba(35, 25, 50, 0.9);
+    color: #f0e3ff;
+
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(185, 154, 239, 0.2);
+    transition: 0.3s ease;
+}
+
+.music-toggle:hover {
+    background: rgba(100, 70, 130, 0.9);
+    box-shadow: 0 0 20px rgba(185, 154, 239, 0.4);
+    transform: translateY(-3px);
+}
+
+/* BOOK-STYLE CHAPTER NAVIGATION */
+
+#mainWebsite .chapter-section,
+#mainWebsite .timeline-section {
+    display: none;
+}
+
+#mainWebsite .page-visible {
+    display: block;
+    animation: pageEnter 0.5s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FLOATING HEARTS ANIMATION */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -50px;
+    color: #d8baff;
+    font-size: 18px;
+    opacity: 0;
+    animation: floatingHearts 12s linear infinite;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 25%;
+    animation-delay: 3s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 45%;
+    animation-delay: 6s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 65%;
+    animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(4) {
+    color: #fff0b8;
+    font-size: 23px;
+    text-shadow: 0 0 8px #fff0b8, 0 0 18px #b99aef;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 80%;
+    animation-delay: 5s;
+}
+
+.floating-hearts span:nth-child(6) {
+    left: 92%;
+    animation-delay: 8s;
+}
+
+@keyframes floatingHearts {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.7;
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="floating-hearts">
+    <span>♡</span>
+    <span>💜</span>
+    <span>♡</span>
+    <span>✨</span>
+    <span>♡</span>
+    <span>💜</span>
+</div>
+
+<audio id="backgroundMusic" loop preload="auto">
+<source src="viramiller-ethereal-magical-reverie-276713.mp3" type="audio/mpeg">
+<p>Your browser cannot play this audio.</p>
+</audio> 
+
+<button id="musicToggle" class="music-toggle" onclick="toggleMusic()">
+    ♫ Music Off
+</button>
+
+<!-- =========================
+     OPENING EXPERIENCE
+========================= -->
+
+<header class="opening">
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <!-- STARS -->
+
+    <div class="stars">
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+    </div>
+
+    <!-- SHOOTING STAR -->
+
+    <div class="shooting-star"></div>
+
+    <!-- MOON -->
+
+    <div class="moon">☾</div>
+
+    <!-- FLOATING PARTICLES -->
+
+    <div class="particles">
+        <span class="particle">✧</span>
+        <span class="particle">♡</span>
+        <span class="particle">✦</span>
+        <span class="particle">✧</span>
+        <span class="particle">♡</span>
+    </div>
+
+    <!-- FIRST SCREEN -->
+
+    <div class="content first-screen" id="firstScreen">
+
+        <div class="cat">
+            <svg viewBox="0 0 120 120"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <path
+                    d="M25 48 L22 12 L48 34 Q60 27 72 34 L98 12 L95 51 Q108 65 100 84 Q90 108 60 108 Q30 108 20 84 Q12 65 25 48Z"
+                    fill="#100d19"/>
+
+                <path
+                    d="M29 25 L44 40 L28 47Z"
+                    fill="#b99aef"/>
+
+                <path
+                    d="M91 25 L76 40 L92 47Z"
+                    fill="#b99aef"/>
+
+                <ellipse
+                    cx="43" cy="65"
+                    rx="5" ry="7"
+                    fill="#d9c1ff"/>
+
+                <ellipse
+                    cx="77" cy="65"
+                    rx="5" ry="7"
+                    fill="#d9c1ff"/>
+
+                <path
+                    d="M55 78 Q60 83 65 78"
+                    fill="none"
+                    stroke="#b99aef"
+                    stroke-width="2"
+                    stroke-linecap="round"/>
+
+                <path
+                    d="M60 74 L56 70 L64 70Z"
+                    fill="#b99aef"/>
+
+                <path
+                    d="M35 76 L10 71 M35 83 L12 86 M85 76 L110 71 M85 83 L108 86"
+                    stroke="#b99aef"
+                    stroke-width="1.5"
+                    stroke-linecap="round"/>
+
+            </svg>
+        </div>
+
+        <p class="small-title">
+            A little surprise awaits
+        </p>
+
+        <h1>
+            Someone has<br>
+            something for you
+        </h1>
+
+        <p class="description">
+            A little letter, a little moonlight
+            and a birthday surprise made with care.
+        </p>
+
+        <button
+            class="main-button"
+            onclick="openLetter()">
+
+            💌 Open Your Letter
+
+        </button>
+
+        <p class="hint">
+            ✧ A LITTLE SURPRISE IS WAITING INSIDE ✧
+        </p>
+
+    </div>
+
+    <!-- SECOND SCREEN -->
+
+    <div class="content welcome" id="welcomeScreen">
+
+        <div class="cat">
+            <svg viewBox="0 0 120 120"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <path
+                    d="M25 48 L22 12 L48 34 Q60 27 72 34 L98 12 L95 51 Q108 65 100 84 Q90 108 60 108 Q30 108 20 84 Q12 65 25 48Z"
+                    fill="#100d19"/>
+
+                <path
+                    d="M29 25 L44 40 L28 47Z"
+                    fill="#b99aef"/>
+
+                <path
+                    d="M91 25 L76 40 L92 47Z"
+                    fill="#b99aef"/>
+
+                <ellipse cx="43" cy="65" rx="5" ry="7" fill="#d9c1ff"/>
+                <ellipse cx="77" cy="65" rx="5" ry="7" fill="#d9c1ff"/>
+
+                <path
+                    d="M55 78 Q60 83 65 78"
+                    fill="none"
+                    stroke="#b99aef"
+                    stroke-width="2"
+                    stroke-linecap="round"/>
+
+                <path d="M60 74 L56 70 L64 70Z" fill="#b99aef"/>
+
+                <path
+                    d="M35 76 L10 71 M35 83 L12 86 M85 76 L110 71 M85 83 L108 86"
+                    stroke="#b99aef"
+                    stroke-width="1.5"
+                    stroke-linecap="round"/>
+
+            </svg>
+        </div>
+
+        <p class="small-title">
+            A birthday surprise, just for you
+        </p>
+
+        <h1>
+            A Chapter<br>
+            Just for You
+        </h1>
+
+        <p class="description">
+            Every friendship has a story.
+            Here's a little chapter dedicated to ours.
+        </p>
+
+        <button
+            class="main-button"
+            onclick="enterStory()">
+
+            Enter Your Chapter ✨
+
+        </button>
+
+    </div>
+
+</header>
+<!-- MAIN WEBSITE -->
+<div id="mainWebsite" class="main-website">
+    <nav class="navigation">   <a href="#story" class="logo" onclick="showPage(['story']); return false;"></a>A Chapter Just for You <span>✦</span></a>
+
+        
+<div class="nav-links">
+    <a href="#story" onclick="showPage(['story']); return false;">Our Story</a>
+    <a href="#timeline" onclick="showPage(['timeline']); return false;">Our Timeline</a>
+    <a href="#comedy" onclick="showPage(['comedy']); return false;">Memories</a>
+    <a href="#letters" onclick="showPage(['letters']); return false;">Letters</a>
+
+</div>
+    </nav>
+
+    <section class="chapter-section page-visible" id="story">
+
+        <div class="chapter-label">CHAPTER 01 · OUR BEGINNING</div>
+
+        <div class="chapter-card">
+
+            <div class="chapter-decoration">✧</div>
+
+            <p class="chapter-small">Every friendship has a beginning...</p>
+
+            <h2>Where Our Story Began</h2>
+
+            <p class="chapter-subtitle">
+                From Library Days to Forever Memories
+            </p>
+
+            <div class="story-divider">✦ ───────── ✦</div>
+
+            <div class="story-text">
+
+                <p>
+                    Some friendships begin with extraordinary moments.
+                    Ours began with something simple.
+                </p>
+
+                <p>
+                    We became classmates in the same library,
+                    part of the same group and the same class.
+                    At first, our conversations were ordinary.
+                    Nothing special, nothing planned.
+                </p>
+
+                <p>
+                    But slowly, those ordinary conversations
+                    became something meaningful.
+                    Without even realizing it, we became good friends.
+                </p>
+
+                <p>
+                    And then came the laughter.
+                    Laughing without any reason, laughing in serious
+                    situations and doing silly little wiggles
+                    like two children.
+                </p>
+
+                <p>
+                    Eventually, you left the library.
+                    We could no longer meet there like before.
+                    But distance didn't end our friendship.
+                    We still talk every day, share random things
+                    and create new memories through our chats.
+                </p>
+
+            </div>
+
+<div class="memory-note">
+    <span>💜</span>
+    <p>
+        Our library chapter may be over,
+        but our friendship still has many pages left to write.
+    </p>
+</div>
+
+<div class="chapter-footer">
+    <span>ONE STORY, MANY MEMORIES</span>
+    <span>01 / 06</span>
+</div>
+
+</div>
+
+<button class="next-chapter" onclick="goToTimeline()">
+    Continue Our Story <span>→</span>
+</button>
+
+</section>
+
+<!-- TWO YEARS OF FRIENDSHIP TIMELINE -->
+
+<section class="timeline-section" id="timeline">
+
+    <div class="chapter-label">
+        TWO YEARS · COUNTLESS MEMORIES
+    </div>
+
+    <div class="chapter-card">
+
+        <div class="chapter-decoration">♡</div>
+
+        <h2 class="timeline-heading">
+            Two Years of Friendship
+        </h2>
+
+        <p class="timeline-intro">
+            Two years ago, an ordinary beginning
+            started a friendship filled with conversations,
+            laughter and memories worth keeping.
+        </p>
+
+        <div class="timeline-list">
+
+            <div class="timeline-item">
+                <div class="timeline-stage">THE BEGINNING</div>
+                <h3>The Library Days 📚</h3>
+                <p>
+                    Where our story started.
+                    We became classmates, part of the same group
+                    and slowly began getting to know each other.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-stage">GETTING CLOSER</div>
+                <h3>Everyday Conversations 💬</h3>
+                <p>
+                    Ordinary conversations slowly became
+                    meaningful. We started sharing more,
+                    talking more and becoming good friends.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-stage">THE FUNNY ERA</div>
+                <h3>Unlimited Laughter 🤪</h3>
+                <p>
+                    Random jokes, silly wiggles and laughing
+                    without any reason. Somehow, normal moments
+                    became our funniest memories.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-stage">TWO YEARS LATER</div>
+                <h3>Still in Touch 💜</h3>
+                <p>
+                    The library days changed, but our
+                    conversations continued. Two years of
+                    friendship, with many more memories ahead.
+                </p>
+        </div>
+
+    </div>
+
+    </div>
+
+    <button class="next-chapter" onclick="goToComedy()">
+        Continue to the Funny Side <span>→</span>
+    </button>
+
+</section>
+
+<!-- CHAPTER 02: THE COMEDY EPISODE -->
+<section class="chapter-section comedy-section" id="comedy">
+
+    <div class="chapter-label">CHAPTER 02 · THE FUNNY SIDE</div>
+
+    <div class="chapter-card">
+
+        <div class="chapter-decoration">✦ ☾ ✦</div>
+
+        <p class="chapter-small">
+            Warning: Seriousness may disappear here...
+        </p>
+
+        <h2>The Comedy Episode</h2>
+
+        <p class="chapter-subtitle">
+            A friendship powered by unlimited laughter
+        </p>
+
+        <div class="story-divider">✦ ───────── ✦</div>
+
+        <div class="comedy-intro">
+            Some friendships are peaceful.
+            Some are serious.
+            And then there is ours...
+
+            <br><br>
+
+            Where even a completely normal conversation
+            can turn into a comedy show.
+        </div>
+
+        <div class="funny-cards">
+
+            <div class="funny-card">
+                <span class="funny-icon">01</span>
+                <h3>Random Laughter</h3>
+                <p>
+                    No joke needed. No explanation required.
+                    Sometimes we just laugh for absolutely no reason.
+                </p>
+            </div>
+
+            <div class="funny-card">
+                <span class="funny-icon">02</span>
+                <h3>Wrong Timing, Perfect Comedy</h3>
+                <p>
+                    Even in serious situations, somehow
+                    we manage to find something funny.
+                </p>
+            </div>
+
+            <div class="funny-card">
+                <span class="funny-icon">03</span>
+                <h3>The Legendary Wiggles</h3>
+                <p>
+                    Acting like little children, doing silly
+                    wiggles and forgetting how to behave normally.
+                </p>
+            </div>
+
+            <div class="funny-card">
+                <span class="funny-icon">04</span>
+                <h3>Daily Randomness</h3>
+                <p>
+                    From random chats to unexpected jokes,
+                    ordinary days somehow become memorable.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="comedy-score">
+
+            <p>OUR OFFICIAL FRIENDSHIP REPORT</p>
+
+            <div class="score-row">
+                <span>Seriousness</span>
+                <strong>2 / 10</strong>
+            </div>
+
+            <div class="score-row">
+                <span>Random laughter</span>
+                <strong>100 / 10</strong>
+            </div>
+
+            <div class="score-row">
+                <span>Maturity level</span>
+                <strong>Still loading...</strong>
+            </div>
+
+            <div class="score-row">
+                <span>Fun memories</span>
+                <strong>Unlimited</strong>
+            </div>
+
+        </div>
+
+        <div class="memory-note">
+            <span>💜</span>
+            <p>
+                We might forget what we were laughing about,
+                but hopefully we never forget how happy those
+                moments made us.
+            </p>
+        </div>
+
+        <div class="chapter-footer">
+            <span>OFFICIAL NON-SERIOUS DEPARTMENT</span>
+            <span>02 / 06</span>
+        </div>
+
+    </div>
+
+    <button class="next-chapter" onclick="goToUniverse()">
+        Discover Her Universe <span>→</span>
+    </button>
+
+</section>
+
+
+<!-- CHAPTER 03: HER LITTLE UNIVERSE -->
+
+<section class="chapter-section universe-section" id="universe">
+
+    <div class="chapter-label">CHAPTER 03 · HER LITTLE UNIVERSE</div>
+
+    <div class="chapter-card">
+
+        <div class="universe-moon">☾</div>
+
+        <p class="chapter-small">
+            A little universe filled with beautiful things...
+        </p>
+
+        <h2>Her Little Universe</h2>
+
+        <p class="chapter-subtitle">
+            A world of moonlight, cats and quiet magic
+        </p>
+
+        <div class="story-divider">✦ ───────── ✦</div>
+
+        <div class="universe-intro">
+            Everyone has a little universe of their own.
+            And yours has its own special kind of magic.
+        </div>
+
+        <div class="universe-grid">
+
+            <!-- MOON CARD -->
+            <div class="universe-card">
+                <div class="universe-symbol">☾</div>
+                <h3>The Moon</h3>
+                <p>
+                    A little moonlight, a peaceful night
+                    and a thousand thoughts.
+                </p>
+            </div>
+
+            <!-- CAT CARD -->
+            <div class="universe-card">
+
+                <div class="cat-illustration" onclick="showCatSurprise()">
+                    <svg viewBox="0 0 120 100" width="100" height="85"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path d="M28 42 L24 8 L48 25
+                                 Q60 17 72 25 L96 8 L92 43
+                                 Q105 75 60 84 Q15 75 28 42Z"
+                              fill="#17101f"/>
+                        <ellipse cx="45" cy="49" rx="4" ry="6" fill="#d9b8ff"/>
+                        <ellipse cx="75" cy="49" rx="4" ry="6" fill="#d9b8ff"/>
+                        <path d="M55 61 Q60 67 65 61"
+                              fill="none" stroke="#d9b8ff" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <p class="cat-surprise" id="catSurprise">
+                    Meow! Sending a little magic your way. ♡
+                </p>
+
+                <h3>The Cats</h3>
+
+                <p>
+                    Tiny paws, mysterious expressions
+                    and unlimited cuteness.
+                </p>
+
+                <button class="next-chapter" onclick="showCompliment()">
+                    ✨ Get a Compliment
+                </button>
+
+                <p id="complimentMessage" class="compliment-message"></p>
+
+            </div>
+
+            <!-- LAVENDER CARD -->
+            <div class="universe-card">
+                <div class="universe-symbol">✿</div>
+                <h3>Lavender Dreams</h3>
+                <p>
+                    Soft colours, peaceful moments
+                    and a little bit of everyday magic.
+                </p>
+            </div>
+
+            <!-- KIND HEART CARD -->
+            <div class="universe-card">
+                <div class="universe-symbol">♡</div>
+                <h3>A Kind Heart</h3>
+                <p>
+                    A reminder that the little things
+                    about a person can make a big difference.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- SECRET FRIENDSHIP ENVELOPE -->
+
+        <div class="secret-envelope-section">
+
+            <p class="chapter-label">A LITTLE SECRET FOR YOU</p>
+
+            <h3>A Letter You Didn't Expect 💌</h3>
+
+            <div class="secret-envelope" onclick="openSecretEnvelope()">
+                <span>💌</span>
+                <p>Tap to open your secret letter</p>
+            </div>
+
+            <div id="secretMessage" class="secret-message">
+
+                <h3>Two Years, Countless Memories 💜</h3>
+
+                <p>
+                    Who knew that a simple beginning in a library
+                    would turn into two years of conversations,
+                    laughter and unforgettable little moments?
+                </p>
+
+                <p>
+                    Thank you for being part of so many funny,
+                    random and memorable days.
+                    I hope we keep making more memories ahead.
+                </p>
+
+                <p>
+                    And honestly, after two years of friendship,
+                    I still haven't figured out how you manage
+                    to be this funny and confusing at the same time. 😂
+                </p>
+
+                <p>Stay the same wonderful person. ♡</p>
+
+            </div>
+
+        </div>
+
+        <div class="universe-message">
+            <p>
+                Your little universe is made of the things
+                that make you uniquely you. Never lose that magic. ✨
+            </p>
+        </div>
+
+        <div class="memory-note">
+            <span>✦</span>
+            <p>
+                Some people make ordinary moments
+                worth remembering.
+            </p>
+        </div>
+
+        <div class="chapter-footer">
+            <span>A LITTLE WORLD OF YOUR OWN</span>
+            <span>03 / 06</span>
+        </div>
+
+    </div>
+
+    <button class="next-chapter" onclick="goToLetters()">
+        Read the Next Chapter <span>→</span>
+    </button>
+
+</section>
+
+<!-- CHAPTER 04: LETTERS NEVER SENT -->
+
+<section class="chapter-section letters-section" id="letters">
+
+    <div class="chapter-label">CHAPTER 04 · LETTERS NEVER SENT</div>
+
+    <div class="chapter-card">
+
+        <div class="letter-decoration">✉</div>
+
+        <p class="chapter-small">
+            Some words deserve a page of their own...
+        </p>
+
+        <h2>Letters Never Sent</h2>
+
+        <p class="chapter-subtitle">
+            A little letter, written from the heart
+        </p>
+
+        <div class="story-divider">✦ ───────── ✦</div>
+
+        <div class="letter-paper">
+
+            <p class="letter-greeting">
+                Dear Friend,
+            </p>
+
+            <p>
+                Sometimes, I wonder how an ordinary library
+                classroom turned into a friendship that became
+                such a lovely part of everyday life.
+            </p>
+
+            <p>
+                We started with normal conversations, without
+                knowing that one day we would have so many
+                random things to talk about.
+            </p>
+
+            <p>
+                From laughing for absolutely no reason to
+                laughing at the worst possible moments,
+                from silly wiggles to our endless random chats,
+                there are little memories that always deserve
+                a smile.
+            </p>
+
+            <p>
+                Even though you left the library and distance
+                came between our everyday meetings, I'm glad
+                that our conversations never really stopped.
+            </p>
+
+            <p>
+                I hope you always remember that your feelings
+                matter. You don't have to pretend to be okay
+                all the time, and you don't have to face every
+                difficult day with a smile.
+            </p>
+
+            <p>
+                You deserve people who listen, understand,
+                respect your feelings and value the trust
+                you place in them.
+            </p>
+
+            <p>
+                Thank you for being part of so many ordinary
+                days and making them a little less ordinary.
+            </p>
+
+            <p>
+                I hope we continue collecting memories,
+                sharing random conversations and laughing
+                at things that nobody else would understand.
+            </p>
+
+            <p class="letter-closing">
+                Keep being yourself. There is nothing ordinary
+                about the little things that make you special.
+            </p>
+
+            <p class="letter-signature">
+                With gratitude,<br>
+                Your Library Friend ♡
+            </p>
+
+        </div>
+
+        <div class="letter-bottom-note">
+            <span>✦</span>
+            <p>
+                Not every meaningful thing needs to be said
+                every day. Some things are simply worth remembering.
+            </p>
+            <span>✦</span>
+        </div>
+
+        <div class="chapter-footer">
+            <span>WORDS FROM THE HEART</span>
+            <span>04 / 06</span>
+        </div>
+
+    </div>
+
+    <button class="next-chapter" onclick="goToStrength()">
+        Turn the Next Chapter <span>→</span>
+    </button>
+
+</section>
+
+
+<!-- CHAPTER 05: THE STRENGTH YOU DON'T ALWAYS SEE -->
+
+<section class="chapter-section strength-section" id="strength">
+
+    <div class="chapter-label">CHAPTER 05 · THE STRENGTH YOU DON'T ALWAYS SEE</div>
+
+    <div class="chapter-card">
+
+        <div class="strength-symbol">✧</div>
+
+        <p class="chapter-small">
+            A reminder you might need sometimes...
+        </p>
+
+        <h2>The Strength You Don't Always See</h2>
+
+        <p class="chapter-subtitle">
+            There is more strength in you than you realise
+        </p>
+
+        <div class="story-divider">✦ ───────── ✦</div>
+
+        <div class="strength-intro">
+            Sometimes, the strongest people are also
+            the ones who feel everything deeply.
+        </div>
+
+        <div class="strength-content">
+
+            <div class="strength-card">
+                <span class="strength-number">01</span>
+                <h3>Your Quiet Strength</h3>
+                <p>
+                    I admire the way you keep moving forward,
+                    even when things are not always easy.
+                    You may not notice it, but every small
+                    step counts.
+                </p>
+            </div>
+
+            <div class="strength-card">
+                <span class="strength-number">02</span>
+                <h3>Your Sensitive Side</h3>
+                <p>
+                    Feeling deeply is not something you need
+                    to apologise for. Your emotions are valid,
+                    and you deserve understanding on difficult days.
+                </p>
+            </div>
+
+            <div class="strength-card">
+                <span class="strength-number">03</span>
+                <h3>You Don't Have to Be Strong Always</h3>
+                <p>
+                    You can have quiet days, confusing days
+                    and days when you need someone to listen.
+                    You deserve care without having to earn it.
+                </p>
+            </div>
+
+            <div class="strength-card">
+                <span class="strength-number">04</span>
+                <h3>Never Forget Your Worth</h3>
+                <p>
+                    Other people's expectations do not decide
+                    your value. You deserve respect, kindness
+                    and friendships where you can be yourself.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="strength-quote">
+            <span>“</span>
+            <p>
+                You don't need to be perfect, cheerful
+                or strong every single day.
+                Being yourself is enough.
+            </p>
+            <span>”</span>
+        </div>
+
+        <div class="strength-message">
+            <h3>A Little Reminder</h3>
+
+            <p>
+                I hope you never forget that your happiness
+                matters too. Take your time, celebrate your
+                little achievements and give yourself the
+                same kindness you give to others.
+            </p>
+
+            <p>
+                And whenever life gets a little too serious,
+                remember that there is still someone ready
+                to have the most unnecessary conversation
+                with you. 🤪
+            </p>
+        </div>
+
+        <div class="chapter-footer">
+            <span>YOU ARE MORE THAN YOU KNOW</span>
+            <span>05 / 06</span>
+        </div>
+
+    </div>
+
+    <button class="next-chapter" onclick="goToBirthday()">
+        One Last Chapter <span>→</span>
+    </button>
+
+</section>
+
+
+<!-- CHAPTER 06: TO BE CONTINUED -->
+
+<section class="chapter-section birthday-section" id="birthday">
+
+    <div class="chapter-label">CHAPTER 06 · THE FINAL PAGE</div>
+
+    <div class="chapter-card">
+
+        <div class="birthday-stars">✦　☾　✦</div>
+
+        <p class="chapter-small">
+            Every beautiful story deserves a beautiful wish...
+        </p>
+
+        <h2>To Be Continued...</h2>
+
+        <p class="chapter-subtitle">
+            One last chapter, but definitely not the last memory
+        </p>
+
+        <div class="story-divider">✦ ───────── ✦</div>
+
+        <div class="birthday-moon">☾</div>
+
+        <h3 class="birthday-heading">
+            Happy Birthday! ♡
+        </h3>
+
+        <p class="birthday-intro">
+            Today is your day, and I hope it brings you
+            as much happiness as you bring into the lives
+            of the people around you.
+        </p>
+
+
+<!-- BIRTHDAY SURPRISE REVEAL -->
+
+<div class="birthday-surprise">
+
+    <p class="chapter-small">
+        A little surprise is waiting for you...
+    </p>
+
+    <button class="next-chapter" onclick="revealBirthdayCake()">
+        🎁 Reveal Your Birthday Surprise
+    </button>
+
+    <div id="birthdayCake" class="birthday-cake">
+        <div class="cake-emoji">🎂</div>
+        <h3>A Cake Just for You! ♡</h3>
+        <p>Make a wish and let the celebration begin! ✨</p>
+    </div>
+
+</div>
+
+<!-- MAKE A WISH -->
+
+<div class="wish-section">
+    <p class="chapter-label">A LITTLE WISH FOR YOU</p>
+    <h3>Make a Birthday Wish ⭐</h3>
+
+    <div class="wish-star" onclick="makeWish()">
+        ⭐
+    </div>
+
+    <p id="wishMessage" class="wish-message">
+        Tap the star and make a little wish.
+    </p>
+</div>
+
+<!-- MYSTERY GIFT BOX -->
+
+<div class="gift-section">
+    <p class="chapter-label">ONE LAST LITTLE SURPRISE</p>
+    <h3>A Mystery Gift for You 🎁</h3>
+
+    <div class="gift-box" onclick="openGiftBox()">
+        🎁
+        <p>Tap to unwrap your gift</p>
+    </div>
+
+    <p id="giftMessage" class="gift-message">
+    </p>
+</div>
+
+<!-- FRIENDSHIP QUIZ -->
+
+<div class="friendship-quiz">
+    <p class="chapter-label">HOW WELL DO YOU REMEMBER?</p>
+    <h3>A Little Friendship Quiz 💜</h3>
+
+    <p class="quiz-question">
+        Where did our story begin?
+    </p>
+
+    <div class="quiz-options">
+        <button onclick="checkQuiz(this, false)">At a coffee shop ☕</button>
+        <button onclick="checkQuiz(this, true)">In a library 📚</button>
+        <button onclick="checkQuiz(this, false)">At a park 🌳</button>
+    </div>
+
+    <p id="quizMessage" class="quiz-message"></p>
+</div>
+
+<!-- INTERACTIVE BIRTHDAY CARD -->
+
+<div class="birthday-card-section">
+    <p class="chapter-label">A LITTLE CARD FROM ME</p>
+    <h3>Something Special for You 💌</h3>
+
+    <div class="birthday-card" onclick="openBirthdayCard()">
+        <div class="card-front">
+            💜
+            <p>Tap to open your birthday card</p>
+        </div>
+
+        <div class="card-inside" id="birthdayCardMessage">
+            <h3>Happy Birthday! 🎂</h3>
+            <p>
+                May your days be filled with laughter,
+                happiness and beautiful memories.
+                Thank you for being part of my story.
+                Here's to many more years of friendship! ♡
+            </p>
+        </div>
+    </div>
+</div>
+
+        <div class="birthday-wishes">
+
+            <div class="wish-card">
+                <span>✧</span>
+                <h3>Happiness</h3>
+                <p>
+                    May your days be filled with genuine
+                    smiles and little reasons to be happy.
+                </p>
+            </div>
+
+            <div class="wish-card">
+                <span>☾</span>
+                <h3>Peace</h3>
+                <p>
+                    May your mind find peace, your heart
+                    find comfort and your days feel lighter.
+                </p>
+            </div>
+
+            <div class="wish-card">
+                <span>♡</span>
+                <h3>Good People</h3>
+                <p>
+                    May you always have people around you
+                    who understand, respect and appreciate you.
+                </p>
+            </div>
+
+            <div class="wish-card">
+                <span>✦</span>
+                <h3>Beautiful Dreams</h3>
+                <p>
+                    May you achieve the things you work for
+                    and discover many beautiful opportunities.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="birthday-letter">
+
+            <p>
+                I don't know what the coming years have
+                planned for us, but I genuinely hope they
+                bring you countless beautiful memories.
+            </p>
+
+            <p>
+                I hope we keep talking about random things,
+                sharing our daily stories, teasing each other
+                and laughing at absolutely nothing.
+            </p>
+
+            <p>
+                Maybe one day we will look back at these
+                conversations and laugh even harder.
+            </p>
+
+            <p>
+                Thank you for being a part of this chapter
+                of my life. I hope life gives you many more
+                reasons to smile than you can count.
+            </p>
+
+            <p class="birthday-final-wish">
+                Stay happy. Stay curious. Keep being yourself.
+                And never stop loving the little things
+                that make your world beautiful.
+            </p>
+
+        </div>
+
+        <div class="birthday-finale">
+
+            <div class="finale-line"></div>
+
+            <p class="finale-small">
+                AND BEFORE YOU GO...
+            </p>
+
+            <h3>
+                Please don't become too serious.
+            </h3>
+
+            <p>
+                We still have a reputation for being
+                unnecessarily silly to maintain. 🤪
+            </p>
+
+            <div class="finale-stars">✦　♡　✦</div>
+
+            <h2 class="finale-title">
+                The End of This Website.<br>
+                Not the End of Our Story.
+            </h2>
+
+            <p class="finale-footer">
+                Made with friendship, memories and a little
+                too much creativity. 💜
+            </p>
+
+            <div class="finale-line"></div>
+
+        </div>
+
+        <div class="chapter-footer">
+            <span>UNTIL THE NEXT MEMORY</span>
+            <span>06 / 06</span>
+        </div>
+
+    </div>
+<!-- SPECIAL CLOSING MESSAGE -->
+
+<div class="closing-message">
+    <div class="closing-stars">✦ ✧ ✦</div>
+
+    <p class="chapter-label">UNTIL OUR NEXT CHAPTER</p>
+
+    <h3>This Isn't the End of Our Story 💜</h3>
+
+    <p>
+        Two years of friendship, countless conversations,
+        silly moments and memories worth keeping.
+
+        <br><br>
+
+        No matter how many chapters come next,
+        I hope there will always be more laughter,
+        happiness and beautiful memories ahead.
+
+        <br><br>
+
+        Stay happy, keep shining and never stop being you. ♡
+    </p>
+
+    <div class="closing-stars">☾ ✨ ♡</div>
+</div>
+
+    <button class="next-chapter" onclick="backToBeginning()">
+        Read Our Story Again <span>↻</span>
+    </button>
+
+</section>
+
+
+</div>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+function showCatSurprise() {
+    const message = document.getElementById("catSurprise");
+    const cat = document.querySelector(".cat-illustration");
+
+    message.classList.toggle("show");
+
+    cat.classList.remove("bounce");
+
+    void cat.offsetWidth;
+
+    cat.classList.add("bounce");
+}
+function showCompliment() {
+    const compliments = [
+        "You make ordinary days a little brighter. ✨",
+        "Your sense of humour deserves its own award. 😂",
+        "Never underestimate the good energy you bring. 💜",
+        "You deserve all the happiness in the world. 🌙",
+        "Keep being your wonderfully unique self. ♡",
+        "The world is a little more fun with you in it. ⭐"
+    ];
+
+    const randomIndex = Math.floor(Math.random() * compliments.length);
+
+    document.getElementById("complimentMessage").textContent =
+        compliments[randomIndex];
+}
+
+function openSecretEnvelope() {
+    const message = document.getElementById("secretMessage");
+    const envelope = document.querySelector(".secret-envelope");
+    const instruction = envelope.querySelector("p");
+
+    message.classList.toggle("show");
+    envelope.classList.toggle("opened");
+    if (message.classList.contains("show")) {
+        instruction.textContent = "Tap to close your letter 💜";
+    } else {
+        instruction.textContent = "Tap to open your secret letter";
+    }
+}
+
+function playMagicChime() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    const audioContext = new AudioContext();
+
+    const notes = [880, 1174.66, 1396.91];
+
+    notes.forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        const startTime = audioContext.currentTime + index * 0.16;
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.08, startTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.8);
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(startTime);
+        oscillator.stop(startTime + 0.85);
+    });
+}
+
+function revealBirthdayCake() {
+    const cake = document.getElementById("birthdayCake");
+    cake.classList.toggle("show");
+
+    if (cake.classList.contains("show")) {
+    playMagicChime();
+    createConfetti();
+    }
+}
+
+function createConfetti() {
+    const colors = ["#b99aef", "#ffd6e7", "#fff0a8", "#c8f7dc", "#ffffff"];
+
+    for (let i = 0; i < 70; i++) {
+        const piece = document.createElement("div");
+
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = Math.random() * 1.5 + "s";
+
+        document.body.appendChild(piece);
+
+        piece.addEventListener("animationend", function () {
+            piece.remove();
+        });
+    }
+}
+
+function makeWish() {
+    const star = document.querySelector(".wish-star");
+    const message = document.getElementById("wishMessage");
+
+    star.textContent = "🌟";
+    star.style.transform = "scale(1.3)";
+
+    message.textContent =
+        "May your wishes find their way to you. Keep shining! 💜";
+
+    setTimeout(() => {
+        star.style.transform = "scale(1)";
+    }, 400);
+}
+
+function openGiftBox() {
+    const message = document.getElementById("giftMessage");
+    const gift = document.querySelector(".gift-box");
+
+    message.classList.toggle("show");
+
+    if (message.classList.contains("show")) {
+        gift.innerHTML = "🎉<p>Your gift is a little reminder...</p>";
+
+        message.textContent =
+            "You deserve happiness, laughter, beautiful memories and countless reasons to smile. Never forget how special your presence is. Happy Birthday! 💜";
+    } else {
+        gift.innerHTML = "🎁<p>Tap to unwrap your gift</p>";
+    }
+}
+
+function checkQuiz(button, isCorrect) {
+    const message = document.getElementById("quizMessage");
+
+    if (isCorrect) {
+        message.textContent =
+            "Correct! 📚 It all started in the library, and look how far our friendship has come! 💜";
+    } else {
+        message.textContent =
+            "Not quite! Try again. I know you can remember! 😊";
+    }
+}
+
+function openBirthdayCard() {
+    const card = document.querySelector(".birthday-card");
+    card.classList.toggle("opened");
+}
+
+function openLetter() {
+    const first = document.getElementById("firstScreen");
+    const second = document.getElementById("welcomeScreen");
+
+    first.classList.add("hide");
+    second.classList.add("show");
+}
+
+function enterStory() {
+    document.querySelector(".opening").style.display = "none";
+    document.getElementById("mainWebsite").classList.add("visible");
+    document.body.style.overflow = "auto";
+    window.scrollTo(0, 0);
+}
+
+function goToComedy() {
+    showPage(["comedy"]);
+}
+
+function showPage(pageIds) {
+    document.querySelectorAll(
+        "#mainWebsite .chapter-section, #mainWebsite .timeline-section"
+    ).forEach((section) => {
+        section.classList.remove("page-visible");
+    });
+
+    pageIds.forEach((id) => {
+        document.getElementById(id).classList.add("page-visible");
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+}
+
+function goToTimeline() {
+    showPage(["timeline"]);
+}
+
+function goToUniverse() {
+    showPage(["universe"]);
+}
+
+function goToLetters() {
+    showPage(["letters"]);
+}
+
+function goToStrength() {
+    showPage(["strength"]);
+}
+
+function goToBirthday() {
+    showPage(["birthday"]);
+}
+
+function backToBeginning() {
+    showPage(["story"]);
+}
+
+function toggleMusic() {
+    const music = document.getElementById("backgroundMusic");
+    const button = document.getElementById("musicToggle");
+     
+    if (music.paused) {
+        music.volume = 0.25;
+
+        music.play().then(() => {
+            button.textContent = "♫ Music On";
+        }).catch((error) => {
+            console.log("Music playback error:", error);
+            button.textContent = "♫ Music Off";
+        });
+
+    } else {
+        music.pause();
+        button.textContent = "♫ Music Off";
+    }
+}
+
+document.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", playButtonSound);
+});
+
+document.querySelectorAll(".star").forEach((star) => {
+    star.addEventListener("click", function () {
+        this.classList.remove("sparkle");
+        void this.offsetWidth;
+        this.classList.add("sparkle");
+    });
+});
+
+async function playButtonSound() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    const audioContext = new AudioContext();
+
+    if (audioContext.state === "suspended") {
+       await audioContext.resume();
+    }    
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(660, audioContext.currentTime);
+
+    gain.gain.setValueAtTime(0.12, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.4
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.4);
+}
+
+</script>
+
+</body>
+</html>
